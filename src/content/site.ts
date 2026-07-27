@@ -2,8 +2,8 @@ import type { NavLink } from '../types/content';
 
 export const site = {
   name: 'ODflow',
-  url: 'https://odflow.io',
-  email: 'hello@odflow.io',
+  url: 'https://odflow.net',
+  email: 'hello@odflow.net',
   title: "ODflow — Find the transit gaps cities can't see",
   description:
     'ODflow identifies underserved public transit areas and turns coverage gap data into actionable dashboards for municipalities and transit authorities.',
