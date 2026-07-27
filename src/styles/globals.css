@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 219 61% 15%;
+    --foreground: 0 0% 96%;
+    --card: 218 53% 18%;
+    --card-foreground: 0 0% 96%;
+    --primary: 175 84% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 205 84% 32%;
+    --muted: 214 52% 25%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 355 84% 32%;
+    --border: 214 52% 25%;
+    --input: 214 52% 25%;
+    --ring: 175 84% 32%;
+
+    /* Light sections (problem / early access) */
+    --light: 210 40% 98%;
+    --light-card: 0 0% 100%;
+    --light-foreground: 219 61% 15%;
+    --light-body: 215 19% 35%;
+    --light-muted: 215 16% 47%;
+    --light-border: 214 32% 91%;
+    --light-input-border: 213 27% 84%;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
