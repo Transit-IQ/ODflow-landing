@@ -21,6 +21,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
+                {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                 className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
@@ -48,6 +49,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
+                {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                 onClick={() => setOpen(false)}
                 className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >

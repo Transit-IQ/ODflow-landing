@@ -6,10 +6,12 @@ export const site = {
   email: 'hello@odflow.net',
   title: "ODflow — Find the transit gaps cities can't see",
   description:
-    'ODflow identifies underserved public transit areas and turns coverage gap data into actionable dashboards for municipalities and transit authorities.',
+    'ODflow joins bus speed data, GTFS timetables, station boarding surveys and municipal service maps into one planning dashboard, so municipalities and transit authorities can see where the bus network underperforms — neighbourhood by neighbourhood.',
 } as const;
 
-export const navLinks: NavLink[] = [{ label: 'Dashboard', href: '/dashboard-preview' }];
+export const navLinks: NavLink[] = [
+  { label: 'Live dashboard', href: 'https://transit-iq.github.io/ODflow/', external: true },
+];
 
 export const headerCta: NavLink = { label: 'Request access', href: '#early-access' };
 

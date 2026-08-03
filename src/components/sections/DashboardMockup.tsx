@@ -1,10 +1,12 @@
-import { coverageZones, mockup } from '../../content/home';
+import { mockup, neighbourhoodSamples } from '../../content/home';
 import type { GapSeverity } from '../../types/content';
 
-const gapStyles: Record<GapSeverity, { label: string; className: string }> = {
-  high: { label: 'High', className: 'bg-primary/10 text-primary' },
-  medium: { label: 'Medium', className: 'bg-muted-foreground/10 text-muted-foreground' },
-  low: { label: 'Low', className: 'bg-white/5 text-muted-foreground/70' },
+// Severity is read off the congestion share, the same threshold the product
+// reports on: 25%+ of a neighbourhood's segments under 15 km/h is severe.
+const severityStyles: Record<GapSeverity, { label: string; className: string }> = {
+  high: { label: 'Severe', className: 'bg-primary/10 text-primary' },
+  medium: { label: 'Moderate', className: 'bg-muted-foreground/10 text-muted-foreground' },
+  low: { label: 'Flowing', className: 'bg-white/5 text-muted-foreground/70' },
 };
 
 function MapPreview() {
@@ -61,22 +63,24 @@ export function DashboardMockup() {
       <div className="px-4 py-3">
         <div className="mb-2 text-xs text-muted-foreground">{mockup.zonesLabel}</div>
         <div className="flex flex-col gap-1.5">
-          {coverageZones.map((zone) => {
-            const gap = gapStyles[zone.gap];
+          {neighbourhoodSamples.map((area) => {
+            const severity = severityStyles[area.severity];
             return (
               <div
-                key={zone.id}
+                key={area.id}
                 className="flex items-center justify-between rounded-md border border-white/5 bg-white/[0.03] px-3 py-2"
               >
-                <span className="text-xs text-foreground/80">{zone.name}</span>
+                <span className="text-xs text-foreground/80">{area.name}</span>
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-muted-foreground">
-                    Demand <span className="text-foreground/70">{zone.demand}%</span>
+                    <span className="text-foreground/70">{area.speedKmh.toFixed(1)}</span> km/h
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    Coverage <span className="text-foreground/70">{zone.coverage}%</span>
+                    <span className="text-foreground/70">{area.congestedPct}%</span> congested
                   </span>
-                  <span className={`rounded px-2 py-0.5 text-xs font-medium ${gap.className}`}>{gap.label}</span>
+                  <span className={`rounded px-2 py-0.5 text-xs font-medium ${severity.className}`}>
+                    {severity.label}
+                  </span>
                 </div>
               </div>
             );
