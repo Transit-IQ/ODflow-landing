@@ -10,7 +10,7 @@ export const site = {
 } as const;
 
 export const navLinks: NavLink[] = [
-  { label: 'Live dashboard', href: 'https://transit-iq.github.io/ODflow/', external: true },
+  { label: 'Live demo', href: '/demo.html' },
 ];
 
 export const headerCta: NavLink = { label: 'Request access', href: '#early-access' };
