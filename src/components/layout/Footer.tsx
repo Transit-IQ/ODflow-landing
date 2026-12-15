@@ -1,11 +1,10 @@
 import { copyright, legalLinks, site, socialLinks } from '../../content/site';
 import { Container } from '../ui/Container';
 import { Logo } from './Logo';
-import { LinkedInIcon, XIcon } from './SocialIcons';
+import { LinkedInIcon } from './SocialIcons';
 
 const icons = {
   linkedin: LinkedInIcon,
-  x: XIcon,
 } as const;
 
 export function Footer() {
@@ -42,6 +41,8 @@ export function Footer() {
                 <a
                   key={link.id}
                   href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={link.label}
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >

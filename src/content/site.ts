@@ -25,8 +25,7 @@ export const legalLinks: NavLink[] = [
 ];
 
 export const socialLinks = [
-  { id: 'linkedin', label: 'ODflow on LinkedIn', href: '#' },
-  { id: 'x', label: 'ODflow on X', href: '#' },
+  { id: 'linkedin', label: 'ODflow on LinkedIn', href: 'https://www.linkedin.com/company/odflow' },
 ] as const;
 
 export const copyright = `© ${new Date().getFullYear()} ODflow. All rights reserved.`;
