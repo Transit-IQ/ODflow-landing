@@ -20,26 +20,32 @@ export interface TrustItem {
   label: string;
 }
 
-export type GapSeverity = 'high' | 'medium' | 'low';
-
-/**
- * One row of the dashboard preview. These are the two figures the product
- * actually reports per neighbourhood — average bus speed, and the share of road
- * segments running below the 15 km/h congestion threshold.
- */
-export interface NeighbourhoodSample {
-  id: string;
-  name: string;
-  /** Average bus speed, km/h, weekday average across all time windows. */
-  speedKmh: number;
-  /** Share of the neighbourhood's segments under 15 km/h. */
-  congestedPct: number;
-  severity: GapSeverity;
-}
-
 export interface EarlyAccessValues {
   name: string;
   organization: string;
   email: string;
   role: string;
+}
+
+/** What actually goes over the wire: the form values plus the anti-spam honeypot. */
+export interface EarlyAccessSubmission extends EarlyAccessValues {
+  /** Hidden field real visitors never fill in. Must be empty. */
+  website: string;
+}
+
+/** A block of legal copy. Text may contain `[label](href)` links. */
+export type LegalBlock = { type: 'p'; text: string } | { type: 'ul'; items: string[] };
+
+export interface LegalSection {
+  id: string;
+  heading: string;
+  blocks: LegalBlock[];
+}
+
+export interface LegalDocument {
+  title: string;
+  /** Human-readable, e.g. "15 December 2026". */
+  updated: string;
+  intro: string;
+  sections: LegalSection[];
 }

@@ -1,4 +1,4 @@
-import { copyright, site, socialLinks } from '../../content/site';
+import { copyright, legalLinks, site, socialLinks } from '../../content/site';
 import { Container } from '../ui/Container';
 import { Logo } from './Logo';
 import { LinkedInIcon, XIcon } from './SocialIcons';
@@ -15,12 +15,25 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <Logo className="text-base text-foreground/80" />
 
-          <a
-            href={`mailto:${site.email}`}
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {site.email}
-          </a>
+          <div className="flex flex-col items-center gap-2">
+            <a
+              href={`mailto:${site.email}`}
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {site.email}
+            </a>
+            <nav aria-label="Legal" className="flex items-center gap-4">
+              {legalLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-xs text-muted-foreground/80 transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
 
           <div className="flex items-center gap-5">
             {socialLinks.map((link) => {

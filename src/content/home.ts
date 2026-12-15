@@ -1,100 +1,106 @@
-import { Clock, Database, FileCheck2, Gauge, Layers, ShieldCheck } from 'lucide-react';
-import type { Callout, NeighbourhoodSample, TrustItem } from '../types/content';
+import { FileCheck2, Gauge, Megaphone, Route, ShieldCheck, Users } from 'lucide-react';
+import type { Callout, TrustItem } from '../types/content';
 
 /**
- * Every figure on this page comes from the live Tel Aviv-Yafo pilot dashboard,
- * not from an illustration. If a number here changes, it changed in the data —
- * see the dashboard repo's data/README.md for each source.
+ * The pilot city is Rahat. This page deliberately quotes no city-specific
+ * figures yet: the previous Tel Aviv-Yafo numbers (segments, neighbourhoods, stops,
+ * boardings, per-neighbourhood speeds) are in git history and must not be reused
+ * for Rahat. Add Rahat's own figures here once they come from its pilot data.
+ *
+ * Copy policy: describe what planners get, never how it is built. Do not name
+ * data sources, datasets, formats, coordinate systems, thresholds, counts of
+ * inputs or architecture here (or in site.ts / index.html meta). The interactive
+ * demo is separate and is not covered by this rule.
  */
 
 export const hero = {
-  badge: 'Live pilot · Tel Aviv-Yafo',
+  badge: 'Live pilot · Rahat',
   headline: "Find the transit gaps cities can't see",
   description:
-    'ODflow joins segment-level bus speeds, the national timetable, station boarding surveys and municipal service maps into a single view — so planners can see, neighbourhood by neighbourhood, where the bus network underperforms and who that leaves behind.',
+    'ODflow shows cities where their buses should go — turning real passenger demand into bus-line changes the transport authority can approve.',
   cta: { label: 'Request early access', href: '#early-access' },
 } as const;
 
 export const problem = {
   eyebrow: 'The Problem',
-  headline: 'The data already exists. It just never comes together.',
-  body: 'A city usually holds everything needed to find its transit gaps: how fast buses actually move on each road segment, the published timetable, station-level boarding surveys, maps of schools and clinics, census population. They are published by different bodies, in different formats, in different coordinate systems, and they are almost never joined. So "which neighbourhood is underserved?" turns into a months-long GIS project — and mostly does not get asked.',
+  headline: 'Planners see where riders get on. Never where they get off.',
+  body: 'Today\'s passenger counts show where people board a bus, not where they are going. People who drive do not appear at all. So bus lines change by complaint rather than by evidence, and "who is underserved?" rarely gets a real answer.',
 } as const;
 
 export const problemCallouts: Callout[] = [
   {
-    id: 'siloed-sources',
-    icon: Database,
-    stat: 'Five sources',
+    id: 'half-the-trip',
+    icon: Route,
+    stat: 'Half the trip is missing',
     label:
-      'Bus speeds, GTFS timetables, station surveys, municipal facility maps and census population — each published separately, none designed to be read together',
+      'Counts record the start of a journey, never its end — so no one knows where residents actually need to go',
   },
   {
-    id: 'projections',
-    icon: Layers,
-    stat: 'Two coordinate systems',
+    id: 'invisible-drivers',
+    icon: Users,
+    stat: 'Drivers are invisible',
     label:
-      'Municipal GIS ships on a national grid, transit data on world coordinates. Getting both onto one map is where most analyses quietly stall',
+      'People who drive today are absent from the data, so the demand a better bus could win is unknown',
   },
   {
-    id: 'granularity',
-    icon: Clock,
-    stat: '35 readings per segment',
+    id: 'by-complaint',
+    icon: Megaphone,
+    stat: 'Lines change by complaint',
     label:
-      'Bus speed varies by weekday and by hour. A single daily average hides exactly the peak-hour failures worth fixing',
+      'Without evidence, route changes follow whoever asks loudest, and local authorities struggle to judge the plans put in front of them',
   },
 ];
 
 export const solution = {
   eyebrow: 'The Solution',
-  headline: 'One map. Every layer that matters.',
-  body: 'ODflow runs that join once, offline, and ships a dashboard a planner can simply open: bus speeds by weekday and time window, congestion hotspots under 15 km/h, every surveyed stop with its real daily boardings, and the schools, clinics and community facilities residents are trying to reach. Select a neighbourhood and every figure rescopes to its official municipal boundary.',
+  headline: 'Bus lines built around where people actually travel.',
+  body: 'ODflow maps where residents need to go and proposes improvements to existing lines — routes, stops and frequencies — with the fewest transfers and a travel time that competes with the car. Every proposal is measured in the transport authority\'s own service indicators, so it arrives ready for approval.',
   cta: { label: 'Request a pilot demo', href: '#early-access' },
 } as const;
 
 export const mockup = {
-  title: 'Bus speed network',
-  subtitle: 'Tel Aviv-Yafo · 15,349 road segments',
-  mapBadge: 'Weekday average',
-  zonesLabel: 'Neighbourhoods — slowest bus speeds first',
+  title: 'Bus-line proposal',
+  subtitle: 'Rahat',
+  mapBadge: 'Proposed change',
+  highlightsLabel: 'In every proposal',
+  highlights: [
+    'Where residents need to travel',
+    'Routes, stops and frequencies',
+    'Fewest transfers, competitive with the car',
+    'Scored on the authority\'s service indicators',
+  ],
 } as const;
-
-/**
- * Real output from the pilot: weekday-average bus speed, and the share of each
- * neighbourhood's segments below the 15 km/h congestion threshold.
- */
-export const neighbourhoodSamples: NeighbourhoodSample[] = [
-  { id: 'kerem', name: 'Kerem HaTeimanim', speedKmh: 17.9, congestedPct: 31, severity: 'high' },
-  { id: 'hatikva', name: 'HaTikva', speedKmh: 21.6, congestedPct: 23, severity: 'medium' },
-  { id: 'shapira', name: 'Shapira', speedKmh: 29.2, congestedPct: 7, severity: 'low' },
-];
 
 export const earlyAccess = {
   headline: 'Request early access',
   subtext:
-    'ODflow is running its first pilot on Tel Aviv-Yafo — 71 neighbourhoods, 957 surveyed stops, 422,000 boardings a day. If you work in a municipal transportation department or a transit authority and want the same view of your city, tell us where to start.',
+    'ODflow is running its first pilot in Rahat. If you work in a city, a transport authority or a bus operator and want the same view of your own network, tell us where to start.',
   submitLabel: 'Request access',
+  submittingLabel: 'Sending…',
   successMessage: "Thanks — we've received your request and will be in touch shortly.",
+  invalidMessage: 'Please check your details and try again.',
+  failureMessage: "Something went wrong and your request wasn't sent. Please try again, or email us at",
+  privacyNote: { text: "We'll use these details to respond to your request. Read our", linkLabel: 'Privacy Policy' },
 } as const;
 
 export const trust = {
-  headline: 'Designed for municipal and transit agency use',
+  headline: 'Designed for cities, transport authorities and operators',
 } as const;
 
 export const trustItems: TrustItem[] = [
   {
-    id: 'official-sources',
+    id: 'service-indicators',
     icon: FileCheck2,
-    label: 'Built only on official published sources — national GTFS, municipal open data, national statistics',
+    label: "Every proposal is measured in the transport authority's own service indicators",
   },
   {
     id: 'privacy',
     icon: ShieldCheck,
-    label: 'No personal data anywhere. Every figure is an aggregate at segment, stop or neighbourhood level',
+    label: 'No personal data in the product. Every figure is an aggregate',
   },
   {
-    id: 'static',
+    id: 'no-infrastructure',
     icon: Gauge,
-    label: 'Ships as a static site — no runtime backend to procure, host or secure',
+    label: 'No new infrastructure or hardware required',
   },
 ];

@@ -6,14 +6,23 @@ export const site = {
   email: 'hello@odflow.net',
   title: "ODflow — Find the transit gaps cities can't see",
   description:
-    'ODflow joins bus speed data, GTFS timetables, station boarding surveys and municipal service maps into one planning dashboard, so municipalities and transit authorities can see where the bus network underperforms — neighbourhood by neighbourhood.',
+    'ODflow shows cities, transport authorities and bus operators where bus lines should go — turning real passenger demand into line changes ready for approval.',
 } as const;
 
 export const navLinks: NavLink[] = [
   { label: 'Live demo', href: '/demo.html' },
 ];
 
-export const headerCta: NavLink = { label: 'Request access', href: '#early-access' };
+// Absolute (`/#…`) so the CTA also works from the privacy and terms pages.
+export const headerCta: NavLink = { label: 'Request access', href: '/#early-access' };
+
+/** Static pages, one HTML entry each (see vite.config.ts). */
+export const legalPaths = { privacy: '/privacy.html', terms: '/terms.html' } as const;
+
+export const legalLinks: NavLink[] = [
+  { label: 'Privacy Policy', href: legalPaths.privacy },
+  { label: 'Terms of Use', href: legalPaths.terms },
+];
 
 export const socialLinks = [
   { id: 'linkedin', label: 'ODflow on LinkedIn', href: '#' },
